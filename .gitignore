@@ -1,0 +1,11 @@
+# Never publish these: tape backups, and the flasher's own files
+*.bin
+*.npz
+app/core/
+app/data/
+Tape Library/
+app/tape_pins.json
+
+app/sim/
+__pycache__/
+*.pyc

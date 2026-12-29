@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tape Station</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='6' width='32' height='20' rx='2' fill='%23131211'/%3E%3Crect x='6' y='10' width='20' height='8' fill='%23f1e6cf'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23e4432e'/%3E%3Ccircle cx='21' cy='14' r='3' fill='%231e9c8b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <h1>Tape Station</h1>
+  <div class="juke" role="group" aria-label="Background music">
+    <button id="jukeBtn" class="key" aria-pressed="true" title="Music on or off">♪ On</button>
+    <button id="jukeNext" class="key" title="Next song">Next song</button>
+    <span id="jukeName" class="lcd"></span>
+    <label class="vol">Volume <input id="jukeVol" type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
+  </div>
+</header>
+<main>
+  <section class="left" aria-label="TV and tape deck">
+    <div class="tv">
+      <div class="screen" id="screen">
+        <canvas id="cv" width="640" height="512"></canvas>
+        <div class="osd" id="osdL"></div><div class="osd right" id="osdR"></div>
+        <div class="osd mid" id="osdM" aria-live="polite"></div>
+        <div class="osd low" id="osdB"></div>
+        <div class="glass" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="slot"><div class="mouth"></div>
+        <div class="tape" id="tape"><div class="window"><span class="reel"></span><span class="reel"></span></div><b id="tapeLabel"></b></div></div>
+      <div class="panel">
+        <div class="lcd big"><span id="lcdText">HELLO</span><button id="clock" title="Set the clock">12:00</button>
+          <div class="bar"><i id="lcdBar"></i></div></div>
+        <div class="keys">
+          <button class="key" id="kRew" title="Back to the start">Rewind</button>
+          <button class="key" id="kPlay" title="Play or pause (space bar)">Play</button>
+          <button class="key" id="kStop">Stop</button>
+          <button class="key" id="kRead" title="Read this tape again from scratch">Re-read</button>
+          <button class="key" id="kTab" aria-pressed="false" title="Protects the tape from being recorded over">Tab</button>
+        </div>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position on the tape" disabled>
+      </div>
+    </div>
+  </section>
+  <section class="sleeve" aria-label="Make and browse tapes">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabMake" aria-selected="true" aria-controls="make">Make a tape</button>
+      <button role="tab" id="tabShelf" aria-selected="false" aria-controls="shelf">My tapes <span id="count"></span></button>
+    </div>
+    <div id="make" role="tabpanel" aria-labelledby="tabMake">
+      <label class="stick"><span>Name your tape</span><input id="name" maxlength="40" placeholder="Summer 1994" autocomplete="off"></label>
+      <div class="drop" id="drop">
+        <p><b>Drop pictures, videos or music here</b></p>
+        <div class="row"><button class="btn" id="pick">Choose files</button><button class="btn" id="addTitle">Add a title</button></div>
+        <input type="file" id="files" multiple hidden accept="image/*,video/*,audio/*,.mkv,.flac">
+      </div>
+      <ol id="clips"></ol>
+      <fieldset class="music"><legend>Music</legend>
+        <div class="row"><select id="song" aria-label="Music for this tape"></select><button class="btn small" id="hear">Listen</button></div>
+        <div class="row" id="musicMix" hidden>
+          <label>Music <input id="mVol" type="range" min="0" max="100" value="80"></label>
+          <label>Clip sound <input id="cVol" type="range" min="0" max="100" value="100"></label>
+          <label id="mStartL">Start song at <input id="mStart" type="number" min="0" step="1" value="0"> s</label></div>
+      </fieldset>
+      <fieldset class="looks"><legend>Look</legend>
+        <label><input type="checkbox" id="fill" checked> Fill the screen</label>
+        <label><input type="checkbox" id="zoom" checked> Slow zoom on pictures</label>
+        <label><input type="checkbox" id="vhs"> Worn tape look</label>
+        <label><input type="checkbox" id="fade" checked> Fade out at the end</label></fieldset>
+      <div class="gauge"><div class="ruler"><i id="used"></i><b style="left:34.18%">35 s</b><b style="left:50%">51 s</b></div>
+        <p id="gaugeText"></p></div>
+      <button class="go" id="go" disabled>Make my tape</button>
+      <div class="made" id="made" hidden><p id="madeText"></p><button class="rec" id="recMade">Record it</button></div>
+    </div>
+    <div id="shelf" role="tabpanel" aria-labelledby="tabShelf" hidden>
+      <div class="cases" id="cases"></div>
+      <button class="btn small" id="folder">Open the folder</button>
+    </div>
+  </section>
+</main>
+<div class="pop" id="pop" role="status" hidden><div class="stripes mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h2 id="popT"></h2><p id="popP"></p></div>
+<dialog id="ask"><form method="dialog"><h2>Record over this tape?</h2>
+  <div class="swap"><figure><img id="askOld" alt=""><figcaption>On it now<b id="askOldN"></b></figcaption></figure><span>▶</span>
+  <figure><img id="askNew" alt=""><figcaption>Recording<b id="askNewN"></b></figcaption></figure></div>
+  <p id="askP"></p>
+  <div class="row end"><button class="btn" value="no">Keep it</button><button class="rec" id="askGo" value="yes">Record over it</button></div></form></dialog>
+<audio id="deckAudio" preload="auto"></audio><audio id="jukeAudio" loop preload="auto"></audio>
+<script src="/app.js"></script>
+</body></html>

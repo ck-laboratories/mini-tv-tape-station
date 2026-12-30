@@ -51,7 +51,7 @@ The MGA Miniverse Real TV plays short shows from tiny VHS-style tapes. Each tape
 ## Credits
 
 - **section9agent, External_Green6645 and RandomMan25XX** worked out the tape format and made the flasher. This project stands on their work.
-- **Claude** (Anthropic) helped with the code, the CAD, the debugging and these docs.
+- **Claude** (Anthropic) helped with the code, the debugging and these docs.
 - Fonts: VT323, Archivo and Permanent Marker, under [their own licenses](app/station_web/fonts/LICENSES.txt).
 
 My own work here is under the [MIT License](LICENSE). Not affiliated with or endorsed by MGA Entertainment.
